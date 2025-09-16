@@ -32,8 +32,6 @@ That’s it\! No build tools or server required.
 
 You can play the latest version live here: **[mahjongsolitairejs.github.io](https://mahjongsolitairejs.github.io)**
 
-*(Replace the link above with your actual GitHub Pages or other hosting URL)*
-
 ## 🕹️ How to Play
 
   * The goal is to **remove all tiles** from the board.
