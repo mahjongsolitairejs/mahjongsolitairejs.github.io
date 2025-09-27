@@ -1483,35 +1483,48 @@ Copyright (c) 2025 Valentyn Kolesnikov <0009-0003-9608-3364@orcid.org>
 
             isTileBlocked(tile) {
                 if (tile.classList.contains('matched')) return true;
-                
-                const x = parseFloat(tile.style.left);
-                const y = parseFloat(tile.style.top);
+
+                const x = parseFloat(tile.dataset.x);
+                const y = parseFloat(tile.dataset.y);
                 const z = parseInt(tile.dataset.z);
 
-                const tileW = tile.offsetWidth || 50;
-                const tileH = tile.offsetHeight || 65;
-                
+                const TILE_W = 50;
+                const TILE_H = 65;
+                const STEP_X = 52;
+                const STEP_Y = 67;
+
                 const hasTopTile = this.tiles.some(t => {
                     if (t === tile || t.classList.contains('matched')) return false;
-                    const tx = parseFloat(t.style.left);
-                    const ty = parseFloat(t.style.top);
                     const tz = parseInt(t.dataset.z);
-                    return tz > z && Math.abs(tx - x) < (tileW - 10) && Math.abs(ty - y) < (tileH - 10);
+                    if (tz <= z) return false;
+
+                    const tx = parseFloat(t.dataset.x);
+                    const ty = parseFloat(t.dataset.y);
+
+                    const overlapsX = Math.abs(tx - x) < (TILE_W - 10);
+                    const overlapsY = Math.abs(ty - y) < (TILE_H - 10);
+                    return overlapsX && overlapsY;
                 });
                 if (hasTopTile) return true;
-                
+
                 let leftBlocked = false;
                 let rightBlocked = false;
-                
+
                 this.tiles.forEach(t => {
                     if (t === tile || t.classList.contains('matched')) return;
-                    const tx = parseFloat(t.style.left);
-                    const ty = parseFloat(t.style.top);
                     const tz = parseInt(t.dataset.z);
-                    
-                    if (tz === z && Math.abs(ty - y) < Math.floor(tileH / 2)) {
-                        if (tx < x && x - tx < tileW + 2) leftBlocked = true;
-                        if (tx > x && tx - x < tileW + 2) rightBlocked = true;
+                    if (tz !== z) return;
+
+                    const tx = parseFloat(t.dataset.x);
+                    const ty = parseFloat(t.dataset.y);
+
+                    if (Math.abs(ty - y) < Math.floor(TILE_H / 2)) {
+                        if (tx < x && (x - tx) < (TILE_W + 2)) {
+                            leftBlocked = true;
+                        }
+                        if (tx > x && (tx - x) < (TILE_W + 2)) {
+                            rightBlocked = true;
+                        }
                     }
                 });
                 
