@@ -1876,7 +1876,20 @@ Copyright (c) 2025 Valentyn Kolesnikov <0009-0003-9608-3364@orcid.org>
                     date: Date.now()
                 });
                 
-                this.gameData.leaderboards[level].sort((a, b) => b.score - a.score);
+                // Sort by: 1) Score (desc), 2) Time (asc), 3) Date (desc)
+                this.gameData.leaderboards[level].sort((a, b) => {
+                    // First, sort by score (descending - higher score is better)
+                    if (b.score !== a.score) {
+                        return b.score - a.score;
+                    }
+                    // If scores are equal, sort by time (ascending - lower time is better)
+                    if (a.time !== b.time) {
+                        return a.time - b.time;
+                    }
+                    // If times are also equal, sort by date (descending - more recent is better)
+                    return b.date - a.date;
+                });
+                
                 this.gameData.leaderboards[level] = this.gameData.leaderboards[level].slice(0, 10);
                 
                 this.saveGameData();
